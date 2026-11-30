@@ -1,11 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.6.3 — 2026-11-30
 
 ### Fixed: autosave no longer loses the last edit
 
 - Leaving the editor within the debounce window (or after a failed save) dropped the change without a word. `useAutosave` now saves what is pending on teardown (`dispose()`), exposes `isDirty` so hosts can register unsaved work with `Statamic.$dirty` (core owns the leave-the-page prompt), and logs a failed save.
 - A save that was still running no longer reports "saved" over a newer edit, and two saves never run in parallel: the newest state is saved right after the running one.
+- A queued follow-up save does not run once autosave has been switched off, and the status is left alone when the switch happens during a save.
+
+### Upgrading
+
+- No migration, no new config key. The change lives in `resources/js/composables/useAutosave.js`; no compiled bundle is committed in this repository.
 
 
 ## 1.6.2 — 2026-10-19
