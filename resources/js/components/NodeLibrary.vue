@@ -161,6 +161,7 @@
 import { computed, defineComponent, h, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Badge, Button, Icon, Input, TabContent, TabList, Tabs, TabTrigger } from '@statamic/cms/ui';
 import { createNodeIcon } from '../composables/useNodeIcon.js';
+import { searchNodes } from '../composables/useNodeSearch.js';
 
 const props = defineProps({
     library: { type: Object, required: true },
@@ -262,21 +263,12 @@ watch(
     { immediate: true },
 );
 
-function filterItems(items) {
-    const needle = search.value.toLowerCase();
-    return items.filter(
-        (item) =>
-            item.label.toLowerCase().includes(needle) ||
-            item.handle.toLowerCase().includes(needle),
-    );
-}
-
 const searching = computed(() => search.value.trim().length > 0);
 
 const searchSections = computed(() =>
     searching.value
         ? groups.value
-            .map((group) => ({ ...group, items: filterItems(group.items) }))
+            .map((group) => ({ ...group, items: searchNodes(group.items, search.value) }))
             .filter((group) => group.items.length > 0)
         : [],
 );
