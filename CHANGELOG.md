@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed: the node library search finds groups
+
+- The search field also looks through the section heading, the group and the description of a node, not only its label and handle.
+
 ## 1.6.3 — 2026-11-30
 
 ### Fixed: autosave no longer loses the last edit
