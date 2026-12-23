@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.6.4 — 2026-12-23
 
 ### Fixed: the node library search finds groups
 
 - The search field also looks through the section heading, the group and the description of a node, not only its label and handle.
+
+### Upgrading
+
+- No migration, no new config key. No compiled bundle is committed in this repository: a site gets the fix with the next release of the addon that bundles the canvas.
 
 ## 1.6.3 — 2026-11-30
 
