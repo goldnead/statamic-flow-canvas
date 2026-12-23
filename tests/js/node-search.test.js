@@ -14,6 +14,10 @@ describe('searching the node library', () => {
         expect(found('abo')).toEqual(['payments.subscription_paused', 'payments.subscription_ended']);
     });
 
+    it('finds everything under the visible heading', () => {
+        expect(searchNodes(ITEMS, 'logik', 'Logik')).toEqual(ITEMS);
+    });
+
     it('finds a node by its description', () => {
         expect(found('aussetzt')).toEqual(['payments.subscription_paused']);
     });

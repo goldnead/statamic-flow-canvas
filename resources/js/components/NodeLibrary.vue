@@ -268,7 +268,7 @@ const searching = computed(() => search.value.trim().length > 0);
 const searchSections = computed(() =>
     searching.value
         ? groups.value
-            .map((group) => ({ ...group, items: searchNodes(group.items, search.value) }))
+            .map((group) => ({ ...group, items: searchNodes(group.items, search.value, group.label) }))
             .filter((group) => group.items.length > 0)
         : [],
 );
