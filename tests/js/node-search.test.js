@@ -18,6 +18,12 @@ describe('searching the node library', () => {
         expect(searchNodes(ITEMS, 'logik', 'Logik')).toEqual(ITEMS);
     });
 
+    it('does not list a whole section for a few letters of its heading', () => {
+        const handles = searchNodes(ITEMS, 'aus', 'Auslöser').map((item) => item.handle);
+
+        expect(handles).toEqual(['payments.subscription_paused']);
+    });
+
     it('finds a node by its description', () => {
         expect(found('aussetzt')).toEqual(['payments.subscription_paused']);
     });
